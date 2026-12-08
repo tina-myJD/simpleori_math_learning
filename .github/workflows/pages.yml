@@ -1,0 +1,141 @@
+name: 수학 탐험대 자동 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: 학습 목록 자동 생성
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from html import escape
+          import re, shutil, subprocess
+
+          root = Path('.')
+          out = Path('_site')
+          out.mkdir(exist_ok=True)
+          # Publish tracked website files only; exclude repository configuration.
+          for name in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0'):
+              if not name:
+                  continue
+              src = Path(name)
+              if any(part.startswith('.') for part in src.parts) or not src.is_file() or src.is_symlink():
+                  continue
+              dst = out / src
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+
+          class Info(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.meta = {}
+                  self.title = ''
+                  self.in_title = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'meta' and a.get('name') and a.get('content'):
+                      self.meta[a['name'].lower()] = a['content'].strip()
+                  if tag == 'title':
+                      self.in_title = True
+              def handle_endtag(self, tag):
+                  if tag == 'title':
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title += data
+
+          template = (root / 'index.html').read_text(encoding='utf-8')
+          pattern = r'(<div class="grid" id="lessons">).*?(</div>\s*<p class="empty" id="empty")'
+          grid = re.search(pattern, template, re.S)
+          if not grid:
+              raise SystemExit('index.html의 학습 목록 영역을 찾을 수 없습니다.')
+          legacy = {
+              'math14.html': dict(title='소수 사이의 관계', description='10배, 100배, 십분의 일, 백분의 일. 무엇이 커지고 작아지는지 이해해요.', day='DAY 01', level='기초 개념', type='concept', unit='소수의 크기', detail='14일 학습 구성', symbol='×10', color='mint'),
+              'math15.html': dict(title='소수 심화 연습', description='소수의 자릿값과 수의 관계를 연습해요.', level='기초~응용', type='concept calculation', unit='소수', detail='30문제', symbol='0.1', color='mint'),
+              'math16.html': dict(title='0.01은 몇 개일까?', description='1.6과 1.60이 같은 이유, 소수의 자릿값과 생략된 0의 의미를 알아봐요.', day='DAY 02', level='기초 개념', type='concept calculation', unit='자릿값', detail='25문제', symbol='0.01', color='pink'),
+              'math18.html': dict(title='단위가 바뀌어도 양은 그대로!', description='물병, 쌀, 산책길을 직접 조작하며 mL와 L, g과 kg, m와 km를 이해해요.', day='DAY 03-1', level='아주 쉬운 기초', type='concept', unit='단위 변환', detail='24문제', symbol='💧', color='blue'),
+              'math17.html': dict(title='계산하기 전에 생각해 보자!', description='무엇을 구해야 하는지 찾고, 단위 변환과 여러 단계의 계산을 연결해요.', day='DAY 03-2', level='기초~기본 응용', type='word calculation', unit='문제 해결', detail='6단계 · 50문제', symbol='?', color='yellow'),
+              'math19.html': dict(title='0을 지나 받아내림!', description='받아내림할 때 왜 0이 9가 되는지 조각 교환으로 이해하고 세로셈을 연습해요.', day='DAY 04', level='기초 개념~기본 연산', type='calculation concept', unit='소수의 뺄셈', detail='22문제', symbol='0→9', color='lav'),
+          }
+          labels = {'concept': '개념 이해', 'calculation': '연산', 'word': '문장제'}
+          colors = {'concept': 'mint', 'calculation': 'pink', 'word': 'yellow'}
+          files = [p for p in out.glob('math*.html') if re.fullmatch(r'math\d+\.html', p.name)]
+          order = {name: i for i, name in enumerate(legacy)}
+          files.sort(key=lambda p: (0, order[p.name]) if p.name in order else (1, int(p.stem[4:])))
+          cards = []
+          e = lambda value: escape(str(value), quote=True)
+          for path in files:
+              info = Info()
+              info.feed(path.read_text(encoding='utf-8-sig'))
+              base = legacy.get(path.name, {})
+              m = info.meta
+              def val(key, fallback=''):
+                  return m.get('math-' + key) or base.get(key) or fallback
+              title = val('title', info.title.strip() or path.stem)
+              desc = val('description', m.get('description', '학습 자료를 열어 공부해 보세요.'))
+              grade = val('grade', '4' if base else '')
+              semester = val('semester', '2' if base else '')
+              grade_label = f'초등 {grade}학년' if grade in list('123456') else (grade or '학년 미분류')
+              if semester in ('1', '2'):
+                  grade_label += f' {semester}학기'
+              types = [t for t in re.split(r'[\s,]+', val('type')) if t in labels]
+              level = val('level', '난이도 미분류')
+              day = val('day')
+              type_label = labels[types[0]] if types else '학습 자료'
+              unit = val('unit')
+              detail = val('detail')
+              symbol = val('symbol', '✏️')
+              color = val('color', colors.get(types[0], 'mint') if types else 'mint')
+              if color not in ('mint', 'pink', 'blue', 'yellow', 'lav'):
+                  color = 'mint'
+              tags = ''.join(f'<span>{e(t)}</span>' for t in (grade_label, unit, detail) if t)
+              meta = ' · '.join(t for t in (day, type_label) if t)
+              cards.append(f'<a class="lesson" data-type="{e(" ".join(types))}" href="{e(path.name)}"><div class="lesson-top"><div class="symbol {color}" aria-hidden="true">{e(symbol)}</div><div class="meta"><strong>{e(meta)}</strong>{e(level)}</div></div><h3>{e(title)}</h3><p>{e(desc)}</p><div class="tags">{tags}</div><div class="go">학습 시작하기 <span aria-hidden="true">→</span></div></a>')
+          result = template[:grid.start()] + grid.group(1) + '\n' + '\n'.join(cards) + '\n' + grid.group(2) + template[grid.end():]
+          result = result.replace('초등 4학년 · 2학기</h2><p>소수의 덧셈과 뺄셈 및 단위 변환', '초등 수학 학습 자료</h2><p>학년과 단원에 맞는 자료를 골라 공부해요')
+          result = result.replace('초등학교 4학년 무료 수학 학습 자료', '초등학교 무료 수학 학습 자료')
+          result = re.sub(r'(id="count" aria-live="polite">)총 \d+개 자료', lambda m: m.group(1) + f'총 {len(cards)}개 자료', result)
+          # Remove recommended links for deleted lessons, leaving the remaining path usable.
+          def clean_path(match):
+              available = {p.name for p in files}
+              kept = []
+              for a in re.findall(r'<a href="[^"]*?math\d+\.html"[^>]*>.*?</a>', match.group(0)):
+                  name = re.search(r'(math\d+\.html)"', a).group(1)
+                  if name in available:
+                      kept.append(a)
+              return '<div class="path-links">' + '<span aria-hidden="true">→</span>'.join(kept) + '</div>'
+          result = re.sub(r'<div class="path-links">.*?</div>', clean_path, result, flags=re.S)
+          (out / 'index.html').write_text(result, encoding='utf-8')
+          print(f'학습 자료 {len(cards)}개 생성: ' + ', '.join(p.name for p in files))
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
