@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="math-grade" content="4">
+<meta name="math-semester" content="2">
+<meta name="math-unit-number" content="4">
+<meta name="math-title" content="보조선으로 풀어 보는 각도 문제">
+<meta name="math-description" content="서로 다른 세 도형에서 수직 보조선을 그어 각의 크기를 구해요.">
+<meta name="math-detail" content="꺾인 각 · 바깥쪽 각 · 삼각형과 각의 배 관계">
+<meta name="math-level" content="응용">
+<title>심플올이 엄마표 수학 | 보조선으로 풀어 보는 각도 문제</title>
+<style>
+:root{--ink:#263b33;--muted:#566e65;--green:#28634b;--border:#d8e3db;--paper:#fff;--back:#f1f5f0;--accent:#b55a25;--blue:#2563a0}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:850px;margin:auto;padding:22px 16px 55px}header,article{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:24px;margin:0 0 18px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,5vw,32px);line-height:1.3;margin:9px 0 12px}h2{font-size:22px;line-height:1.4}h3{font-size:17px}small,.muted{color:var(--muted)}.eyebrow{font-size:13px;font-weight:700;color:var(--green)}.toprow,.section-head,.answer-row,.aux-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.pill{background:#e7f2e9;color:var(--green);font-size:13px;font-weight:750;padding:4px 11px;border-radius:20px}.progress-track{height:7px;background:#e8eee8;border-radius:9px;overflow:hidden;margin:8px 0 13px}.progress-fill{height:100%;background:#3f8760;transition:width .2s}.guide{background:#f4f8f3;border-radius:12px;padding:13px 16px;margin:16px 0 8px}.guide ol{padding-left:22px;margin:8px 0}.diagram-wrap{background:#f9fbf9;border:1px solid #e3ebe2;border-radius:12px;padding:5px;overflow:hidden;margin:14px 0 10px}svg{display:block;width:100%;max-width:510px;margin:auto;height:auto}svg text{font-size:14px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:#f9fbf9;stroke-width:3.4px;stroke-linejoin:round}svg .given{fill:#505b54}svg .target{fill:#ad501e;font-weight:800}svg .auxlabel{fill:var(--blue)}.aux[hidden]{display:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #b6c9bc;border-radius:9px;padding:9px 13px;color:var(--green);background:#f4f8f2;font-weight:650}button:hover{background:#e6f0e6}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#184e37}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #80b8a2;outline-offset:3px}button[aria-pressed=true]{background:#deebfa;border-color:#88aed5;color:#1d5c98}.secondary{font-size:14px;background:#fff;border-color:#dde4de;color:#4d6256}.question{font-weight:650;margin-top:10px}.aux-row{justify-content:flex-start;margin:8px 0}.aux-note{font-size:14px;color:var(--blue);margin:6px 0 14px}.step{padding:14px 0;border-top:1px solid #e7ece7}.step p{margin-bottom:6px}.step-num{display:inline-flex;align-items:center;justify-content:center;background:#e8f0e9;color:var(--green);border-radius:50%;width:26px;height:26px;font-weight:750;margin-right:7px}.answer-row{justify-content:flex-start}.answer-row input{width:88px;max-width:100%;padding:9px 10px;border:1px solid #b8c8bf;border-radius:9px;background:white;color:var(--ink)}.feedback{font-size:14px;margin:7px 0 0;min-height:0;white-space:pre-line}.good{color:#206444}.bad{color:#a0342a}.hint{border:1px solid #e3e8dc;border-radius:10px;padding:10px 13px;margin:12px 0;background:#fafbf5}summary{cursor:pointer;font-weight:650;color:#45634e}details p,details ol{margin:9px 0 0}details ol{padding-left:23px}.solution{background:#f5f8f3;border-radius:10px;padding:12px 15px;margin-top:14px}.order-select{width:100%;padding:8px;border:1px solid #bdcabe;background:white;border-radius:8px;color:var(--ink)}.order-line{display:flex;gap:9px;align-items:center;margin:8px 0}.order-line label{min-width:3.5rem;font-size:14px;color:var(--muted)}.order-block{margin:16px 0;padding:13px;border:1px solid var(--border);border-radius:12px}textarea{width:100%;padding:10px 12px;border:1px solid #b8c8bf;border-radius:10px;resize:vertical;min-height:95px;color:var(--ink)}.final{margin-top:12px;padding:14px 15px;border-radius:12px;background:#f0f5ef;border:1px solid #dce7db}.final h3{color:var(--green)}.final .answer-row{margin-top:10px}.final label{font-weight:750;color:var(--accent)}.task{border-left:3px solid #a7bcaa;padding:8px 12px;background:#f8faf7;margin:13px 0}.foot{font-size:13px;color:var(--muted);text-align:center;padding:0 8px}.note-label{display:block;font-weight:650;margin-bottom:6px}.status{font-size:13px;font-weight:650;color:var(--green)}@media(max-width:500px){main{padding:12px 10px 32px}header,article{padding:17px 14px;border-radius:14px}.diagram-wrap{padding:0}h2{font-size:20px}.order-line label{min-width:2.8rem}.order-select{font-size:14px}.answer-row{gap:8px}}
+</style></head>
+<body><main>
+<header>
+<div class="toprow"><span class="eyebrow">심플올이 엄마표 수학 · 4학년 2학기 · 사각형</span><button class="secondary" id="reset">기록 초기화</button></div>
+<h1>보조선으로 풀어 보는 각도 문제</h1>
+<p>한 문제마다 도형도, 구해야 하는 각도 달라요. 먼저 직각이 생기도록 보조선을 긋고, 어떤 각부터 구할지 생각해 보세요.</p>
+<div class="toprow"><strong id="progressText" aria-live="polite">완료 0 / 3</strong><small>최종 답을 모두 맞히면 완료</small></div><div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+<details class="guide"><summary>엄마를 위한 지도 가이드</summary><ol><li>“어떤 각을 구해야 하지?” 하고 목표부터 찾아보게 해요.</li><li>“두 평행선에 모두 수직인 보조선을 어디에 그어 볼까?”</li><li>“사각형에서 이미 아는 각은 몇 개니? 그다음 무엇을 구할 수 있을까?”</li><li>아이 스스로 다음 계산을 결정하게 기다려 주세요. 다른 올바른 풀이도 인정해 주세요.</li></ol><p><small>기억할 성질: 직각은 90°, 일직선 위에 서로 이웃한 두 각의 합은 180°, 삼각형의 내각의 합은 180°, 사각형의 내각의 합은 360°.</small></p></details>
+</header>
+<div id="questions"></div>
+<p class="foot">실제 오답을 바탕으로 AI와 함께 제작한 가정 학습 자료입니다. 전문기관의 검수를 받지 않았습니다. 학습 기록은 이 브라우저에만 저장됩니다.</p>
+</main>
+<script>
+'use strict';
+const rad=n=>n*Math.PI/180, tan=n=>Math.tan(rad(n)), pt=p=>p.join(',');
+const line=(a,b,cls='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${cls}/>`;
+const poly=(pts,attr='')=>`<polyline points="${pts.map(pt).join(' ')}" ${attr}/>`;
+const polygon=pts=>`<polygon points="${pts.map(pt).join(' ')}" fill="#dce9f9" fill-opacity=".55"/>`;
+const label=(p,s,cls='')=>`<text x="${p[0]}" y="${p[1]}" text-anchor="middle" dominant-baseline="middle" class="${cls}">${s}</text>`;
+const unit=(p,q)=>{const d=[q[0]-p[0],q[1]-p[1]],n=Math.hypot(...d);return d.map(x=>x/n)};
+const add=(p,u,s)=>p.map((x,i)=>x+u[i]*s);
+function angle(p,a,b,name,cls='given',r=24,offset=18){
+ const u=unit(p,a),v=unit(p,b),first=add(p,u,r),last=add(p,v,r),sweep=u[0]*v[1]-u[1]*v[0]>0?1:0;
+ const mid=[u[0]+v[0],u[1]+v[1]],n=Math.hypot(...mid),where=add(p,mid.map(x=>x/n),r+offset);
+ return `<path d="M ${pt(first)} A ${r} ${r} 0 0 ${sweep} ${pt(last)}" fill="none" stroke="${cls==='target'?'#b55a25':'#718279'}" stroke-width="1.5"/>${label(where,name,cls)}`;
+}
+function right(p,a,b){const u=unit(p,a),v=unit(p,b),s=11;return poly([add(p,u,s),add(add(p,u,s),v,s),add(p,v,s)],'fill="none" stroke="#2563a0" stroke-width="1.8"')}
+const auxLine=(a,b)=>line(a,b,'stroke="#2563a0" stroke-width="2.3" stroke-dasharray="6 4"');
+const dot=p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#43574a"/>`;
+const svg=(i,h,desc,base,shade,extra)=>`<svg viewBox="0 0 420 ${h}" role="img" aria-label="${desc}"><g class="aux" data-aux="${i}" hidden>${shade}</g><g stroke="#43574a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">${base}</g><g class="aux" data-aux="${i}" hidden>${extra}</g></svg>`;
+function diagram1(){
+ const A=[92,61],B=[340,131],Q=[340,61],m=tan(40),n=tan(28),x=(B[1]-A[1]+n*B[0]+m*A[0])/(m+n),P=[x,A[1]+m*(x-A[0])];
+ return svg(0,275,'세로 평행선 가와 나. A에서 P를 거쳐 B로 연결된 꺾인 선. A의 각 50도, B의 각 62도, P의 각 ㉠.',line([92,14],[92,250])+line([340,14],[340,250])+poly([A,P,B])+[A,P,B].map(dot).join('')+
+ label([92,264],'가')+label([340,264],'나')+label([75,52],'A')+label([356,123],'B')+label([P[0],P[1]+18],'P')+
+ angle(A,[92,250],P,'50°','given',25,20)+angle(B,P,[340,250],'62°','given',25,20)+angle(P,A,B,'㉠','target',22,20),
+ polygon([A,Q,B,P]),auxLine(A,Q)+right(A,Q,[92,250])+right(Q,A,B)+label([356,52],'Q','auxlabel'));
+}
+function diagram2(){
+ const A=[110,60],B=[235,240],Q=[110,240],m=tan(42),n=tan(54),x=(B[1]-A[1]+m*A[0]+n*B[0])/(m+n),P=[x,A[1]+m*(x-A[0])];
+ return svg(1,280,'가와 나 평행선 사이에 A, P, B를 연결한 꺾인 선. P의 각 96도, B 오른쪽 각 54도. A에서 오른쪽 직선과 AP 사이의 각이 ㉠.',line([28,60],[390,60])+line([28,240],[390,240])+poly([A,P,B])+[A,P,B].map(dot).join('')+
+ label([36,44],'가')+label([36,224],'나')+label([A[0]-12,A[1]-17],'A')+label([B[0],B[1]+19],'B')+label([P[0]+15,P[1]+4],'P')+
+ angle(A,[390,60],P,'㉠','target',29,22)+angle(P,A,B,'96°','given',22,19)+angle(B,P,[390,240],'54°','given',23,20),
+ polygon([A,P,B,Q]),auxLine(A,Q)+right(A,[390,60],Q)+right(Q,A,B)+label([Q[0]-12,Q[1]+17],'Q','auxlabel'));
+}
+function diagram3(){
+ const A=[90,52],B=[255,205],Q=[90,205],C=[142,205],m=tan(33),n=tan(42),x=(B[1]-A[1]+m*A[0]+n*B[0])/(m+n),P=[x,A[1]+m*(x-A[0])];
+ const k=tan(46),tx=(n*B[0]+k*C[0])/(n+k),T=[tx,C[1]+k*(tx-C[0])];
+ return svg(2,310,'평행한 가, 나 사이에 A, P, B가 연결되어 있고, PB를 B 너머로 연장해 삼각형 CBT가 만들어져 있다. A의 오른쪽 각 33도, P의 안쪽 각 75도. C의 각 ㉡, T의 각 ㉠.',line([25,52],[395,52])+line([25,205],[395,205])+poly([A,P,B,T,C])+[A,P,B,C,T].map(dot).join('')+
+ label([34,36],'가')+label([34,189],'나')+label([A[0]-8,A[1]-17],'A')+label([P[0]+15,P[1]+2],'P')+label([B[0]+10,B[1]+17],'B')+label([C[0]-12,C[1]+16],'C')+label([T[0],T[1]+18],'T')+
+ angle(A,[395,52],P,'33°','given',27,22)+angle(P,A,B,'75°','given',23,20)+angle(C,B,T,'㉡','target',18,18)+angle(T,C,B,'㉠','target',17,15),
+ polygon([A,P,B,Q]),auxLine(A,Q)+right(A,[395,52],Q)+right(Q,A,B)+label([Q[0]-11,Q[1]+16],'Q','auxlabel'));
+}
+const problems=[
+ {title:'꺾인 부분의 각 구하기',tag:'보조선과 사각형',diagram:diagram1,ask:'직선 가와 나는 서로 평행해요. 꺾인 점 P에서 ㉠의 크기를 구하세요.',task:'A에서 직선 나에 수직인 보조선을 그으면 사각형 AQBP가 생겨요.',aux:'A에서 직선 나에 수직선 긋기',auxNote:'파란 보조선 AQ와 두 직각을 확인해 보세요.',hint:'A와 B에서 사각형 안쪽에 들어가는 각부터 구하세요. 마지막에는 사각형의 네 각의 합을 이용해요.',steps:[
+ {prompt:'A에서 50°와 이웃해 직각을 만드는 사각형 안쪽 각은?',answer:40,why:'90 − 50 = 40°',retry:'A에서 보조선과 아래로 향한 직선이 만드는 각은 90°예요.'},
+ {prompt:'B에서 62°와 일직선을 만드는 사각형 안쪽 각은?',answer:118,why:'180 − 62 = 118°',retry:'62°와 사각형 안쪽 각을 합하면 180°예요.'}
+ ],final:[{label:'㉠',answer:112}],finalHint:'사각형의 다른 세 각을 360°에서 빼 보세요.',solution:['A의 안쪽 각: 90 − 50 = 40°','B의 안쪽 각: 180 − 62 = 118°','P의 각: 360 − 40 − 90 − 118 = 112°'],note:'목표 각을 둘러싼 사각형을 찾으면 세 각을 이용할 수 있어요.'},
+ {title:'사각형 바깥쪽의 각 구하기',tag:'풀이 순서 결정',diagram:diagram2,ask:'직선 가와 나는 서로 평행해요. 위쪽 직선 가와 AP가 만드는 ㉠의 크기를 구하세요.',task:'이번에는 A의 안쪽 각과 구하려는 ㉠이 서로 달라요. 구해야 하는 각을 먼저 손가락으로 짚어 보세요.',aux:'A에서 직선 나에 수직선 긋기',auxNote:'사각형 APBQ가 생겼어요. A에서 ㉠과 사각형 안쪽 각을 합하면 직각이에요.',hint:'먼저 B의 사각형 안쪽 각을 구해야 사각형 A의 각을 구할 수 있어요.',order:['B의 사각형 안쪽 각','A의 사각형 안쪽 각','㉠의 크기'],steps:[
+ {prompt:'B의 사각형 안쪽 각은?',answer:126,why:'180 − 54 = 126°',retry:'54°와 안쪽 각은 일직선 위에 있어요.'},
+ {prompt:'A의 사각형 안쪽 각은?',answer:48,why:'360 − 96 − 126 − 90 = 48°',retry:'사각형의 네 각을 합하면 360°예요. P, B, Q의 각을 빼세요.'}
+ ],final:[{label:'㉠',answer:42}],finalHint:'A의 사각형 안쪽 각과 ㉠을 합하면 90°예요.',solution:['B의 안쪽 각: 180 − 54 = 126°','A의 안쪽 각: 360 − 96 − 126 − 90 = 48°','㉠: 90 − 48 = 42°'],note:'중간에 계산한 각이 문제의 최종 답인지 꼭 확인해요.'},
+ {title:'삼각형과 사각형, 두 개의 도형 이용하기',tag:'배의 관계까지 응용',diagram:diagram3,ask:'직선 가와 나는 평행하고 P, B, T는 일직선 위에 있어요. ㉠의 크기가 ㉡의 2배일 때, 두 각을 각각 구하세요.',task:'이번에는 풀이 순서를 직접 정해 보세요. 사각형에서 알게 된 각을 삼각형에 이용하고, 마지막에는 두 각의 배 관계도 생각해야 해요.',aux:'보조선이 필요할 때 확인하기',auxNote:'A에서 나에 수직선을 그으면 사각형 APBQ가 생겨요. 사각형에서 삼각형으로 어떤 각을 연결할 수 있을까요?',hint:'① 사각형 A의 각 → 사각형 B의 각 ② 삼각형 B의 각 ③ ㉠과 ㉡의 합 ④ ㉡을 1묶음, ㉠을 2묶음으로 생각하기.',steps:[
+ {prompt:'A의 사각형 안쪽 각은?',answer:57,why:'90 − 33 = 57°',retry:'33°와 이웃한 각을 더하면 90°예요.'},
+ {prompt:'B의 사각형 안쪽 각은?',answer:138,why:'360 − 57 − 75 − 90 = 138°',retry:'나머지 세 각을 360°에서 빼세요.'},
+ {prompt:'삼각형 CBT에서 B의 각은?',answer:42,why:'180 − 138 = 42°',retry:'PB와 BT가 한 일직선에 있어요.'},
+ {prompt:'㉠과 ㉡의 합은?',answer:138,why:'180 − 42 = 138°',retry:'삼각형 세 각의 합은 180°예요.'}
+ ],final:[{label:'㉠',answer:92},{label:'㉡',answer:46}],finalHint:'두 각의 합을 3묶음으로 나누어 보세요. ㉠은 2묶음, ㉡은 1묶음이에요.',solution:['A의 안쪽 각: 90 − 33 = 57°','사각형 B의 각: 360 − 57 − 75 − 90 = 138°','삼각형 B의 각: 180 − 138 = 42°','㉠ + ㉡ = 180 − 42 = 138°','㉡: 138 ÷ 3 = 46°','㉠: 46 × 2 = 92°'],note:'검산: 42 + 46 + 92 = 180, 92 = 46 × 2.'}
+];
+const key='simpleori-math25-varied-v1';let state={};
+try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){state={}}
+const get=i=>state[i]??={steps:{},final:{},order:{},checks:{},first:{}};
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}const count=problems.filter((p,i)=>get(i).complete).length;document.querySelector('#progressText').textContent='완료 '+count+' / 3';document.querySelector('#progressBar').style.width=(count/3*100)+'%'}
+function input(type,j,label){return `<input type="number" min="1" max="360" step="1" inputmode="numeric" aria-label="${label}" data-field="${type}" data-j="${j}">`;}
+function stepHTML(p,i){return p.steps.map((s,j)=>`<div class="step"><p><span class="step-num">${j+1}</span>${s.prompt}</p><div class="answer-row">${input('steps',j,s.prompt)}<span>°</span><button data-action="step" data-j="${j}">확인</button></div><p class="feedback" data-feedback="step${j}" aria-live="polite"></p></div>`).join('')}
+function render(){document.querySelector('#questions').innerHTML=problems.map((p,i)=>`<article data-i="${i}"><div class="section-head"><span class="eyebrow">문제 ${i+1}</span><span class="pill">${p.tag}</span></div><h2>${p.title}</h2><p class="question">${p.ask}</p><div class="diagram-wrap">${p.diagram()}</div><div class="task">${p.task}</div><div class="aux-row"><button data-action="aux" aria-pressed="false">${p.aux}</button></div><p class="aux-note" data-aux-note hidden>${p.auxNote}</p><details class="hint"><summary>막힐 때만 보는 힌트</summary><p>${p.hint}</p></details>
+ ${p.order?`<div class="order-block"><h3>무엇부터 구할까요?</h3>${p.order.map((_,j)=>`<div class="order-line"><label for="ord${i}-${j}">${j+1}번째</label><select class="order-select" id="ord${i}-${j}" data-field="order" data-j="${j}"><option value="">선택하세요</option>${[1,2,0].map(k=>`<option value="${k}">${p.order[k]}</option>`).join('')}</select></div>`).join('')}<button data-action="order">순서 확인</button><p class="feedback" data-feedback="order" aria-live="polite"></p></div>`:''}
+ ${i===2?`<label class="note-label" for="note${i}">내가 생각한 풀이 순서</label><textarea id="note${i}" data-note placeholder="먼저 무엇을 구할까? 그다음 어떤 각을 구할까? 계산식을 적어 보세요."></textarea><details class="hint" data-step-details><summary>중간 계산을 확인하고 싶어요</summary>${stepHTML(p,i)}</details>`:stepHTML(p,i)}
+ <div class="final"><h3>최종 답</h3><div class="answer-row">${p.final.map((f,j)=>`<span><label>${f.label} </label>${input('final',j,f.label+'의 크기')} °</span>`).join('')}<button class="primary" data-action="final">정답 확인</button></div><p class="feedback" data-feedback="final" aria-live="polite"></p></div>
+ <details class="solution"><summary>풀이 예시 확인</summary><ol>${p.solution.map(s=>`<li>${s}</li>`).join('')}</ol><p><small>${p.note}</small></p></details><p class="status" data-status></p></article>`).join('');
+ document.querySelectorAll('article').forEach(el=>{const i=+el.dataset.i,p=problems[i],s=get(i);el.querySelectorAll('[data-field]').forEach(f=>{f.value=s[f.dataset.field]?.[f.dataset.j]??'';f.addEventListener('input',()=>{(s[f.dataset.field]??={})[f.dataset.j]=f.value;const k=f.dataset.field==='steps'?'step'+f.dataset.j:f.dataset.field;if(s.checks[k]){delete s.checks[k];const fb=el.querySelector('[data-feedback="'+k+'"]');if(fb)fb.textContent='';}if(f.dataset.field==='final'){s.complete=false;setStatus(el,s);}save();})});const ta=el.querySelector('[data-note]');if(ta){ta.value=s.note||'';ta.addEventListener('input',()=>{s.note=ta.value;save()})}
+ setAux(el,!!s.aux);Object.entries(s.checks||{}).forEach(([k,v])=>showFeedback(el,k,v.ok,v.message));setStatus(el,s);
+ });save()}
+function showFeedback(el,k,ok,message){const f=el.querySelector('[data-feedback="'+k+'"]');if(f){f.textContent=message;f.className='feedback '+(ok?'good':'bad')}}
+function setStatus(el,s){el.querySelector('[data-status]').textContent=s.complete?'✓ 이 문제 학습 완료':''}
+function setAux(el,on){const p=problems[+el.dataset.i];el.querySelectorAll('.aux').forEach(g=>{if(on)g.removeAttribute('hidden');else g.setAttribute('hidden','')});el.querySelector('[data-aux-note]').hidden=!on;const b=el.querySelector('[data-action=aux]');b.setAttribute('aria-pressed',String(on));b.textContent=on?'보조선 숨기기':p.aux}
+function feedback(el,s,k,ok,message){s.checks[k]={ok,message};if(!(k in s.first))s.first[k]=ok;showFeedback(el,k,ok,message)}
+const matches=(v,n)=>String(v??'').trim()!==''&&Number(v)===n;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const el=b.closest('article'),i=+el.dataset.i,p=problems[i],s=get(i),a=b.dataset.action;
+ if(a==='aux'){s.aux=!s.aux;if(s.aux)s.usedAux=true;setAux(el,s.aux)}
+ if(a==='order'){const ok=p.order.every((_,j)=>s.order[j]===String(j));feedback(el,s,'order',ok,ok?'좋아요! 어떤 각을 구해야 다음 각을 알 수 있는지 잘 찾았어요.':'한 각을 구하기 위해 먼저 알아야 하는 각을 생각해 보세요.')}
+ if(a==='step'){const j=+b.dataset.j,t=p.steps[j],v=s.steps[j],ok=matches(v,t.answer);feedback(el,s,'step'+j,ok,ok?'맞았어요! '+t.why:t.retry)}
+ if(a==='final'){const ok=p.final.every((f,j)=>matches(s.final[j],f.answer));s.complete=ok;feedback(el,s,'final',ok,ok?'정답이에요! 어떤 각부터 구했는지 설명해 보세요.':p.finalHint);setStatus(el,s);}
+ save()
+});
+document.querySelector('#reset').addEventListener('click',()=>{if(confirm('이 자료의 학습 기록을 모두 지울까요?')){state={};try{localStorage.removeItem(key)}catch(e){}render()}});
+render();
+</script>
+</body></html>
