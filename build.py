@@ -18,7 +18,7 @@ for f in sorted(root.glob('math*.html'),key=lambda p:int(p.stem[4:]) if p.stem[4
  lessons.append(dict(file=f.name,title=m.get('title',f.stem),description=m.get('description',''),detail=m.get('detail',''),level=m.get('level',''),group=key if valid else '',unit=int(unit) if valid else 0))
  if not valid: print('미분류:',f.name)
 # Embed JSON for local file previews as well as Pages.
-source=(root/'index.html').read_text(); data=json.dumps(dict(curriculum=curr,lessons=lessons),ensure_ascii=False).replace('<','\\u003c')
+source=(root/'index.html').read_text(); data=json.dumps(dict(curriculum=curr,lessons=lessons,recentFiles=[l['file'] for l in reversed(lessons)][:5]),ensure_ascii=False).replace('<','\\u003c')
 result=re.sub(r'(<script id="catalog" type="application/json">).*?(</script>)',lambda m:m[1]+data+m[2],source,flags=re.S)
 if '--preview' in sys.argv: (root/'index.html').write_text(result)
 else:
